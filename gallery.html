@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore ByteCare laptop and mobile repair services.">
+    <title>ByteCare | Our Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">ByteCare</a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            type="button" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="site-navigation">
+            ☰
+        </button>
+
+        <nav class="site-nav" id="site-navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html" aria-current="page">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+            Dark Mode
+        </button>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Our Repair Services</h1>
+            <p>Explore the different services offered by ByteCare.</p>
+        </section>
+
+        <section class="section" id="all-services">
+            <h2>Find a Service</h2>
+
+            <label for="service-search">Search services:</label>
+            <input type="search" id="service-search"
+                placeholder="Search for a repair service">
+
+            <div class="filter-buttons">
+                <button class="filter-button" type="button"
+                    data-filter="all">All</button>
+                <button class="filter-button" type="button"
+                    data-filter="laptop">Laptop</button>
+                <button class="filter-button" type="button"
+                    data-filter="mobile">Mobile</button>
+                <button class="filter-button" type="button"
+                    data-filter="software">Software</button>
+            </div>
+
+            <p id="service-status" aria-live="polite">
+                Services will appear here.
+            </p>
+
+            <div id="service-grid" class="service-grid">
+                <!-- JavaScript will generate service cards here. -->
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Service Promise</h2>
+            <p>
+                We aim to offer convenient repair solutions
+                for common laptop and mobile device problems.
+            </p>
+            <a href="contact.html">Request more information</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="current-year">2026</span> ByteCare.
+            All rights reserved.</p>
+        <p>Reliable Technology Repair Services</p>
+    </footer>
+
+</body>
+</html>
