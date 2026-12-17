@@ -462,3 +462,206 @@ body.dark .site-nav a {
         padding-right: max(5%, calc((100% - 1100px) / 2));
     }
 }
+
+/* =========================================
+   DAY 2: VISUAL POLISH AND RESPONSIVENESS
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navigation improvements */
+
+.site-nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 800;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.site-nav a {
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hero improvements */
+
+.hero {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero h1 {
+    max-width: 750px;
+    margin-bottom: 0;
+}
+
+.hero p {
+    font-size: 1.05rem;
+}
+
+/* Section improvements */
+
+.section {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.section ul,
+.section ol {
+    padding-left: 24px;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+/* Table improvements */
+
+table {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+tbody tr:hover {
+    background-color: #eaf2ff;
+}
+
+/* Form improvements */
+
+input,
+select,
+textarea {
+    transition: border-color 0.2s ease;
+}
+
+button,
+.button {
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Service card improvements */
+
+.service-card {
+    overflow: hidden;
+    height: 100%;
+}
+
+.service-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: var(--color-muted);
+}
+
+/* Dark mode table and card improvements */
+
+body.dark tbody tr:hover {
+    background-color: #334155;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 599px) {
+
+    main {
+        width: calc(100% - 24px);
+        padding: 22px 0;
+    }
+
+    .site-header {
+        padding: 12px 14px;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 1.4rem;
+    }
+
+    .site-nav {
+        width: 100%;
+    }
+
+    .site-nav > ul {
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+
+    .site-nav a {
+        font-size: 0.88rem;
+    }
+
+    .theme-toggle {
+        padding: 7px 10px;
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 40px 18px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .section,
+    .page-intro {
+        padding: 20px 16px;
+        margin: 18px 0;
+    }
+
+    th,
+    td {
+        padding: 9px 7px;
+        font-size: 0.85rem;
+    }
+
+    .filter-buttons {
+        gap: 7px;
+    }
+
+    .filter-button {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    .site-footer {
+        padding: 22px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (min-width: 600px) and (max-width: 899px) {
+
+    main {
+        width: calc(100% - 40px);
+    }
+
+    .hero {
+        padding: 65px 25px;
+    }
+
+    .site-nav > ul {
+        gap: 14px;
+    }
+}
