@@ -797,3 +797,8 @@ body.dark tbody tr:hover {
     font-weight: 600;
     padding: 10px 0;
 }
+.service-card .button {
+    margin-top: 12px;
+    text-align: center;
+    width: fit-content;
+}

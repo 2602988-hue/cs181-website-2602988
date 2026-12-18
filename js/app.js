@@ -1,10 +1,13 @@
 
 /* =========================================
-   BYTECARE JAVASCRIPT
-   DAY 3 - STEP 1
+   BYTECARE WEBSITE JAVASCRIPT
+   Complete Day 3 Version
    ========================================= */
 
-// 1. Display the current year in the footer
+
+/* =========================================
+   1. DYNAMIC FOOTER YEAR
+   ========================================= */
 
 const currentYearElement = document.querySelector("#current-year");
 
@@ -13,12 +16,13 @@ if (currentYearElement) {
 }
 
 
-// 2. Create a Back to Top button
+/* =========================================
+   2. BACK TO TOP BUTTON (BOM)
+   ========================================= */
 
 const footer = document.querySelector(".site-footer");
 
 if (footer) {
-
     const backToTopButton = document.createElement("button");
 
     backToTopButton.type = "button";
@@ -35,23 +39,23 @@ if (footer) {
     footer.append(backToTopButton);
 }
 
+
 /* =========================================
-   DAY 3: DARK MODE WITH LOCAL STORAGE
+   3. DARK MODE WITH LOCAL STORAGE
    ========================================= */
 
-// Find the dark mode button
 const themeToggleButton = document.querySelector("#theme-toggle");
 
-// Get the previously saved theme
 const savedTheme = localStorage.getItem("bytecare-theme");
 
-// Restore dark mode if it was previously selected
 if (savedTheme === "dark") {
     document.body.classList.add("dark");
 }
 
-// Update the button text
 function updateThemeButton() {
+    if (!themeToggleButton) {
+        return;
+    }
 
     if (document.body.classList.contains("dark")) {
         themeToggleButton.textContent = "Light Mode";
@@ -60,63 +64,48 @@ function updateThemeButton() {
     }
 }
 
-// Check whether the button exists
 if (themeToggleButton) {
-
-    // Set the correct button text when the page loads
     updateThemeButton();
 
-    // Listen for button clicks
     themeToggleButton.addEventListener("click", () => {
-
-        // Switch between dark and light mode
         const isDarkMode = document.body.classList.toggle("dark");
 
-        // Remember the selected theme
         localStorage.setItem(
             "bytecare-theme",
             isDarkMode ? "dark" : "light"
         );
 
-        // Update the button text
         updateThemeButton();
     });
 }
 
+
 /* =========================================
-   DAY 3: MOBILE HAMBURGER MENU
+   4. MOBILE HAMBURGER MENU
    ========================================= */
 
-// Find the menu button and navigation
 const menuToggleButton = document.querySelector("#menu-toggle");
 const siteNavigation = document.querySelector("#site-navigation");
 
-// Check that both elements exist
 if (menuToggleButton && siteNavigation) {
 
-    // Listen for clicks on the hamburger button
     menuToggleButton.addEventListener("click", () => {
 
-        // Show or hide the navigation
         const isMenuOpen = siteNavigation.classList.toggle("is-open");
 
-        // Update accessibility information
         menuToggleButton.setAttribute(
             "aria-expanded",
             String(isMenuOpen)
         );
 
-        // Change the button symbol
         menuToggleButton.textContent = isMenuOpen ? "×" : "☰";
 
-        // Update its accessible name
         menuToggleButton.setAttribute(
             "aria-label",
             isMenuOpen ? "Close navigation" : "Open navigation"
         );
     });
 
-    // Close the menu after selecting a navigation link
     const navigationLinks = siteNavigation.querySelectorAll("a");
 
     navigationLinks.forEach((link) => {
@@ -127,13 +116,8 @@ if (menuToggleButton && siteNavigation) {
 
                 siteNavigation.classList.remove("is-open");
 
-                menuToggleButton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
+                menuToggleButton.setAttribute("aria-expanded", "false");
                 menuToggleButton.textContent = "☰";
-
                 menuToggleButton.setAttribute(
                     "aria-label",
                     "Open navigation"
@@ -145,63 +129,57 @@ if (menuToggleButton && siteNavigation) {
 
 
 /* =========================================
-   DAY 3: SEARCH AND CATEGORY FILTERING
+   5. SERVICE DATA, SEARCH AND FILTERING
    ========================================= */
 
-// Find the required HTML elements
 const serviceGrid = document.querySelector("#service-grid");
 const serviceStatus = document.querySelector("#service-status");
 const searchInput = document.querySelector("#service-search");
 const filterButtons = document.querySelectorAll(".filter-button");
 
-// Store all services
 let allServices = [];
-
-// Remember the selected category
 let activeCategory = "all";
 
 
-// FUNCTION: Display filtered services
+// Create and display filtered service cards
 function renderServices() {
 
-    // Get the search text
+    if (!serviceGrid || !serviceStatus) {
+        return;
+    }
+
     const searchTerm = searchInput
         ? searchInput.value.trim().toLowerCase()
         : "";
 
-    // Filter the services
+    // Filter the services by category and search text
     const filteredServices = allServices.filter((service) => {
 
-        // Check the selected category
         const matchesCategory =
             activeCategory === "all" ||
             service.category === activeCategory;
 
-        // Check the search text
         const searchableText =
             `${service.name} ${service.description} ${service.category}`
-            .toLowerCase();
+                .toLowerCase();
 
-        const matchesSearch =
-            searchableText.includes(searchTerm);
+        const matchesSearch = searchableText.includes(searchTerm);
 
-        // Both conditions must be true
         return matchesCategory && matchesSearch;
     });
 
-    // Clear previously displayed cards
+    // Remove previously displayed cards
     serviceGrid.replaceChildren();
 
-    // Handle empty search results
+    // Display a message when no services match
     if (filteredServices.length === 0) {
-
         serviceStatus.textContent =
             "No matching services found. Try another search.";
 
         return;
     }
 
-    // Generate a card for every matching service
+    // Create a card for every matching service
     filteredServices.forEach((service) => {
 
         const card = document.createElement("article");
@@ -225,29 +203,37 @@ function renderServices() {
         price.textContent =
             `Estimated Price: PKR ${Number(service.price).toLocaleString("en-PK")}`;
 
-        // Add all elements to the card
+        // Create a link to request this particular service
+        const requestLink = document.createElement("a");
+        requestLink.className = "button";
+
+        requestLink.href =
+            `contact.html?service=${encodeURIComponent(service.formValue)}`;
+
+        requestLink.textContent = "Request This Service";
+
+        // Add all elements to the service card
         card.append(
             image,
             heading,
             category,
             description,
-            price
+            price,
+            requestLink
         );
 
-        // Add the card to the service grid
+        // Display the completed card
         serviceGrid.append(card);
     });
 
-    // Update the number of displayed services
     serviceStatus.textContent =
         `${filteredServices.length} of ${allServices.length} services shown.`;
 }
 
 
-// FUNCTION: Load services from JSON
+// Load service information from the JSON file
 async function loadServices() {
 
-    // Only run on the Services page
     if (!serviceGrid || !serviceStatus) {
         return;
     }
@@ -256,24 +242,20 @@ async function loadServices() {
 
     try {
 
-        // Fetch the JSON file
         const response = await fetch("data/items.json");
 
         if (!response.ok) {
             throw new Error("Unable to load service data.");
         }
 
-        // Convert JSON into JavaScript data
         const services = await response.json();
 
         if (!Array.isArray(services)) {
             throw new Error("Invalid service data.");
         }
 
-        // Save the services
         allServices = services;
 
-        // Display the services
         renderServices();
 
     } catch (error) {
@@ -281,18 +263,18 @@ async function loadServices() {
         console.error("Service loading error:", error);
 
         serviceStatus.textContent =
-            "Sorry, services could not be loaded.";
+            "Sorry, services could not be loaded. Please try again.";
     }
 }
 
 
-// Search event
+// Search services while the visitor types
 if (searchInput) {
     searchInput.addEventListener("input", renderServices);
 }
 
 
-// Category filter events
+// Set up category filter buttons
 filterButtons.forEach((button) => {
 
     const isActive = button.dataset.filter === activeCategory;
@@ -302,14 +284,11 @@ filterButtons.forEach((button) => {
 
     button.addEventListener("click", () => {
 
-        // Get the selected category
         activeCategory = button.dataset.filter;
 
-        // Update the active button
         filterButtons.forEach((filterButton) => {
 
-            const selected =
-                filterButton === button;
+            const selected = filterButton === button;
 
             filterButton.classList.toggle("active", selected);
 
@@ -319,22 +298,21 @@ filterButtons.forEach((button) => {
             );
         });
 
-        // Display the matching services
         renderServices();
     });
 });
 
 
-// Start loading the services
+// Load services only on the Services page
 if (serviceGrid && serviceStatus) {
     loadServices();
 }
 
+
 /* =========================================
-   DAY 3: CONTACT FORM VALIDATION
+   6. CONTACT FORM AND AUTOMATIC SERVICE
    ========================================= */
 
-// Find the contact form and its fields
 const contactForm = document.querySelector("#contact-form");
 
 const nameInput = document.querySelector("#customer-name");
@@ -345,20 +323,41 @@ const messageInput = document.querySelector("#customer-message");
 const formMessage = document.querySelector("#form-message");
 
 
-// Check whether the contact form exists
-if (contactForm && formMessage) {
+// Read the service requested through the URL
+const requestedService =
+    new URLSearchParams(window.location.search).get("service");
 
-    // Listen for form submission
+// Automatically select the matching service
+if (serviceInput && requestedService) {
+
+    const matchingOption = Array.from(serviceInput.options)
+        .some((option) => option.value === requestedService);
+
+    if (matchingOption) {
+        serviceInput.value = requestedService;
+    }
+}
+
+
+// Validate the contact form
+if (
+    contactForm &&
+    formMessage &&
+    nameInput &&
+    emailInput &&
+    serviceInput &&
+    messageInput
+) {
+
     contactForm.addEventListener("submit", (event) => {
 
-        // Prevent the page from reloading
+        // Stop normal form submission
         event.preventDefault();
 
         // Clear previous messages
         formMessage.textContent = "";
         formMessage.className = "";
 
-        // Store validation errors
         const errors = [];
 
         // Check the name
@@ -383,21 +382,19 @@ if (contactForm && formMessage) {
             errors.push("Please enter your message.");
         }
 
-        // Display errors if any field is invalid
+        // Display errors when the form is invalid
         if (errors.length > 0) {
 
             formMessage.textContent = errors.join(" ");
-
             formMessage.classList.add("form-message-error");
 
             return;
         }
 
-        // Display success when all fields are valid
+        // Display confirmation when validation succeeds
         formMessage.textContent =
             "Your form passed validation! This demonstration website does not send messages to a server.";
 
         formMessage.classList.add("form-message-success");
     });
 }
-
