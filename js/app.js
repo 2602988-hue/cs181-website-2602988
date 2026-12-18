@@ -34,3 +34,51 @@ if (footer) {
 
     footer.append(backToTopButton);
 }
+
+/* =========================================
+   DAY 3: DARK MODE WITH LOCAL STORAGE
+   ========================================= */
+
+// Find the dark mode button
+const themeToggleButton = document.querySelector("#theme-toggle");
+
+// Get the previously saved theme
+const savedTheme = localStorage.getItem("bytecare-theme");
+
+// Restore dark mode if it was previously selected
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+}
+
+// Update the button text
+function updateThemeButton() {
+
+    if (document.body.classList.contains("dark")) {
+        themeToggleButton.textContent = "Light Mode";
+    } else {
+        themeToggleButton.textContent = "Dark Mode";
+    }
+}
+
+// Check whether the button exists
+if (themeToggleButton) {
+
+    // Set the correct button text when the page loads
+    updateThemeButton();
+
+    // Listen for button clicks
+    themeToggleButton.addEventListener("click", () => {
+
+        // Switch between dark and light mode
+        const isDarkMode = document.body.classList.toggle("dark");
+
+        // Remember the selected theme
+        localStorage.setItem(
+            "bytecare-theme",
+            isDarkMode ? "dark" : "light"
+        );
+
+        // Update the button text
+        updateThemeButton();
+    });
+}
