@@ -781,3 +781,19 @@ body.dark tbody tr:hover {
     color: var(--color-muted);
     margin-top: 18px;
 }
+
+/* =========================================
+   DAY 3: CONTACT FORM FEEDBACK
+   ========================================= */
+
+#form-message.form-message-error {
+    color: #dc2626;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+#form-message.form-message-success {
+    color: #0f766e;
+    font-weight: 600;
+    padding: 10px 0;
+}

@@ -330,3 +330,74 @@ if (serviceGrid && serviceStatus) {
     loadServices();
 }
 
+/* =========================================
+   DAY 3: CONTACT FORM VALIDATION
+   ========================================= */
+
+// Find the contact form and its fields
+const contactForm = document.querySelector("#contact-form");
+
+const nameInput = document.querySelector("#customer-name");
+const emailInput = document.querySelector("#customer-email");
+const serviceInput = document.querySelector("#service-type");
+const messageInput = document.querySelector("#customer-message");
+
+const formMessage = document.querySelector("#form-message");
+
+
+// Check whether the contact form exists
+if (contactForm && formMessage) {
+
+    // Listen for form submission
+    contactForm.addEventListener("submit", (event) => {
+
+        // Prevent the page from reloading
+        event.preventDefault();
+
+        // Clear previous messages
+        formMessage.textContent = "";
+        formMessage.className = "";
+
+        // Store validation errors
+        const errors = [];
+
+        // Check the name
+        if (nameInput.value.trim() === "") {
+            errors.push("Please enter your name.");
+        }
+
+        // Check the email
+        if (emailInput.value.trim() === "") {
+            errors.push("Please enter your email address.");
+        } else if (emailInput.validity.typeMismatch) {
+            errors.push("Please enter a valid email address.");
+        }
+
+        // Check the selected service
+        if (serviceInput.value.trim() === "") {
+            errors.push("Please select a repair service.");
+        }
+
+        // Check the message
+        if (messageInput.value.trim() === "") {
+            errors.push("Please enter your message.");
+        }
+
+        // Display errors if any field is invalid
+        if (errors.length > 0) {
+
+            formMessage.textContent = errors.join(" ");
+
+            formMessage.classList.add("form-message-error");
+
+            return;
+        }
+
+        // Display success when all fields are valid
+        formMessage.textContent =
+            "Your form passed validation! This demonstration website does not send messages to a server.";
+
+        formMessage.classList.add("form-message-success");
+    });
+}
+
