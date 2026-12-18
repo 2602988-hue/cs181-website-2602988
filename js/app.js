@@ -82,3 +82,63 @@ if (themeToggleButton) {
         updateThemeButton();
     });
 }
+
+/* =========================================
+   DAY 3: MOBILE HAMBURGER MENU
+   ========================================= */
+
+// Find the menu button and navigation
+const menuToggleButton = document.querySelector("#menu-toggle");
+const siteNavigation = document.querySelector("#site-navigation");
+
+// Check that both elements exist
+if (menuToggleButton && siteNavigation) {
+
+    // Listen for clicks on the hamburger button
+    menuToggleButton.addEventListener("click", () => {
+
+        // Show or hide the navigation
+        const isMenuOpen = siteNavigation.classList.toggle("is-open");
+
+        // Update accessibility information
+        menuToggleButton.setAttribute(
+            "aria-expanded",
+            String(isMenuOpen)
+        );
+
+        // Change the button symbol
+        menuToggleButton.textContent = isMenuOpen ? "×" : "☰";
+
+        // Update its accessible name
+        menuToggleButton.setAttribute(
+            "aria-label",
+            isMenuOpen ? "Close navigation" : "Open navigation"
+        );
+    });
+
+    // Close the menu after selecting a navigation link
+    const navigationLinks = siteNavigation.querySelectorAll("a");
+
+    navigationLinks.forEach((link) => {
+
+        link.addEventListener("click", () => {
+
+            if (window.matchMedia("(max-width: 599px)").matches) {
+
+                siteNavigation.classList.remove("is-open");
+
+                menuToggleButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggleButton.textContent = "☰";
+
+                menuToggleButton.setAttribute(
+                    "aria-label",
+                    "Open navigation"
+                );
+            }
+        });
+    });
+}
