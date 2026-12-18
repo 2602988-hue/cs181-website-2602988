@@ -802,3 +802,10 @@ body.dark tbody tr:hover {
     text-align: center;
     width: fit-content;
 }
+/* RESET FILTER BUTTON */
+
+.reset-filters-button {
+    margin-top: 8px;
+    display: inline-block;
+    text-decoration: none;
+}

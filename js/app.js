@@ -398,3 +398,46 @@ if (
         formMessage.classList.add("form-message-success");
     });
 }
+
+/* =========================================
+   DAY 3: RESET SEARCH AND FILTERS
+   ========================================= */
+
+// Find the reset button
+const resetFiltersButton = document.querySelector("#reset-filters");
+
+// Reset everything when the button is clicked
+if (resetFiltersButton) {
+
+    resetFiltersButton.addEventListener("click", () => {
+
+        // Clear the search box
+        if (searchInput) {
+            searchInput.value = "";
+        }
+
+        // Return to the All category
+        activeCategory = "all";
+
+        // Update the filter buttons
+        filterButtons.forEach((button) => {
+
+            const selected = button.dataset.filter === "all";
+
+            button.classList.toggle("active", selected);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+
+        // Display all six services again
+        renderServices();
+
+        // Return keyboard focus to the search box
+        if (searchInput) {
+            searchInput.focus();
+        }
+    });
+}
