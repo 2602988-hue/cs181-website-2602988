@@ -143,18 +143,111 @@ if (menuToggleButton && siteNavigation) {
     });
 }
 
+
 /* =========================================
-   DAY 3: FETCH JSON AND GENERATE SERVICE CARDS
+   DAY 3: SEARCH AND CATEGORY FILTERING
    ========================================= */
 
-// Find the service grid and status message
+// Find the required HTML elements
 const serviceGrid = document.querySelector("#service-grid");
 const serviceStatus = document.querySelector("#service-status");
+const searchInput = document.querySelector("#service-search");
+const filterButtons = document.querySelectorAll(".filter-button");
 
-// Load services from the JSON file
+// Store all services
+let allServices = [];
+
+// Remember the selected category
+let activeCategory = "all";
+
+
+// FUNCTION: Display filtered services
+function renderServices() {
+
+    // Get the search text
+    const searchTerm = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    // Filter the services
+    const filteredServices = allServices.filter((service) => {
+
+        // Check the selected category
+        const matchesCategory =
+            activeCategory === "all" ||
+            service.category === activeCategory;
+
+        // Check the search text
+        const searchableText =
+            `${service.name} ${service.description} ${service.category}`
+            .toLowerCase();
+
+        const matchesSearch =
+            searchableText.includes(searchTerm);
+
+        // Both conditions must be true
+        return matchesCategory && matchesSearch;
+    });
+
+    // Clear previously displayed cards
+    serviceGrid.replaceChildren();
+
+    // Handle empty search results
+    if (filteredServices.length === 0) {
+
+        serviceStatus.textContent =
+            "No matching services found. Try another search.";
+
+        return;
+    }
+
+    // Generate a card for every matching service
+    filteredServices.forEach((service) => {
+
+        const card = document.createElement("article");
+        card.className = "service-card";
+
+        const image = document.createElement("img");
+        image.src = service.image;
+        image.alt = service.alt;
+        image.loading = "lazy";
+
+        const heading = document.createElement("h3");
+        heading.textContent = service.name;
+
+        const category = document.createElement("p");
+        category.textContent = `Category: ${service.category}`;
+
+        const description = document.createElement("p");
+        description.textContent = service.description;
+
+        const price = document.createElement("p");
+        price.textContent =
+            `Estimated Price: PKR ${Number(service.price).toLocaleString("en-PK")}`;
+
+        // Add all elements to the card
+        card.append(
+            image,
+            heading,
+            category,
+            description,
+            price
+        );
+
+        // Add the card to the service grid
+        serviceGrid.append(card);
+    });
+
+    // Update the number of displayed services
+    serviceStatus.textContent =
+        `${filteredServices.length} of ${allServices.length} services shown.`;
+}
+
+
+// FUNCTION: Load services from JSON
 async function loadServices() {
 
-    // Only run this feature on the Services page
+    // Only run on the Services page
     if (!serviceGrid || !serviceStatus) {
         return;
     }
@@ -166,84 +259,74 @@ async function loadServices() {
         // Fetch the JSON file
         const response = await fetch("data/items.json");
 
-        // Check whether the request succeeded
         if (!response.ok) {
             throw new Error("Unable to load service data.");
         }
 
-        // Convert the response into JavaScript data
+        // Convert JSON into JavaScript data
         const services = await response.json();
 
-        // Check that the received data is an array
         if (!Array.isArray(services)) {
-            throw new Error("Service data has an invalid format.");
+            throw new Error("Invalid service data.");
         }
 
-        // Create HTML cards from the service data
-        const serviceCards = services.map((service) => {
+        // Save the services
+        allServices = services;
 
-            // Create the main card
-            const card = document.createElement("article");
-            card.className = "service-card";
-
-            // Create the service image
-            const image = document.createElement("img");
-            image.src = service.image;
-            image.alt = service.alt;
-            image.loading = "lazy";
-
-            // Create the service heading
-            const heading = document.createElement("h3");
-            heading.textContent = service.name;
-
-            // Create the service category
-            const category = document.createElement("p");
-            category.textContent = `Category: ${service.category}`;
-
-            // Create the description
-            const description = document.createElement("p");
-            description.textContent = service.description;
-
-            // Create the price
-            const price = document.createElement("p");
-            price.textContent = `Estimated Price: PKR ${Number(service.price).toLocaleString("en-PK")}`;
-
-            // Put everything inside the card
-            card.append(
-                image,
-                heading,
-                category,
-                description,
-                price
-            );
-
-            return card;
-        });
-
-        // Remove any previous cards
-        serviceGrid.replaceChildren();
-
-        // Display all generated cards
-        serviceCards.forEach((card) => {
-            serviceGrid.append(card);
-        });
-
-        // Display the loading result
-        serviceStatus.textContent =
-            `${serviceCards.length} services loaded successfully.`;
+        // Display the services
+        renderServices();
 
     } catch (error) {
 
-        // Display an error in the browser console
         console.error("Service loading error:", error);
 
-        // Display a message on the website
         serviceStatus.textContent =
-            "Sorry, services could not be loaded. Please try again.";
+            "Sorry, services could not be loaded.";
     }
 }
+
+
+// Search event
+if (searchInput) {
+    searchInput.addEventListener("input", renderServices);
+}
+
+
+// Category filter events
+filterButtons.forEach((button) => {
+
+    const isActive = button.dataset.filter === activeCategory;
+
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+
+    button.addEventListener("click", () => {
+
+        // Get the selected category
+        activeCategory = button.dataset.filter;
+
+        // Update the active button
+        filterButtons.forEach((filterButton) => {
+
+            const selected =
+                filterButton === button;
+
+            filterButton.classList.toggle("active", selected);
+
+            filterButton.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+
+        // Display the matching services
+        renderServices();
+    });
+});
+
 
 // Start loading the services
 if (serviceGrid && serviceStatus) {
     loadServices();
 }
+
