@@ -14,9 +14,9 @@
 ByteCare is a responsive business website for a fictional laptop
 and mobile repair service.
 
-The website allows visitors to explore repair services, view
-estimated prices, search and filter services, and submit a
-contact form.
+The website allows visitors to explore different repair services,
+view estimated prices, search and filter services, and submit
+a contact form to request assistance.
 
 The project is developed using HTML5, CSS3 and JavaScript.
 
@@ -41,37 +41,90 @@ https://github.com/2602988-hue/cs181-website-2602988
 
 ## Website Pages
 
-1. **Home (index.html):** Introduction, popular services and sample prices.
-2. **About (about.html):** Business information, mission and service process.
-3. **Services (gallery.html):** Six repair services with images, search and category filters.
-4. **Contact (contact.html):** Contact form with input validation and service selection.
+### 1. Home Page (index.html)
+Introduces ByteCare, showcases popular repair services,
+displays sample service prices and provides navigation
+to other website sections.
 
-## Features and Lecture References
+### 2. About Page (about.html)
+Provides information about ByteCare, its mission,
+services and customer support approach.
 
-- Four linked HTML5 pages with semantic structure, navigation, lists and tables (Week [CONFIRM]).
-- Contact form with labels and required fields (Week [CONFIRM]).
-- External CSS stylesheet with selectors, pseudo-classes and pseudo-elements (Week [CONFIRM]).
-- CSS Flexbox and Grid layouts (Week [CONFIRM]).
-- Responsive design using mobile-first media queries (Week [CONFIRM]).
-- Sticky navigation header (Week [CONFIRM]).
-- JavaScript events and DOM manipulation (Week [CONFIRM]).
-- JSON data containing six repair services (Week [CONFIRM]).
-- Fetch API with async/await and try/catch to load JSON data (Week [CONFIRM]).
-- Dynamic service cards created using createElement(), textContent and append() (Week [CONFIRM]).
-- Search and category filtering using array methods (Week [CONFIRM]).
-- Contact form validation using a submit event listener and preventDefault() (Week [CONFIRM]).
-- Mobile navigation menu using classList.toggle() (Week [CONFIRM]).
-- Dark mode saved using localStorage (Week 13).
-- BOM functionality using the current year and Back to Top button (Week [CONFIRM]).
-- GitHub Pages deployment (Week 9).
+### 3. Services Page (gallery.html)
+Displays six repair services with images, descriptions
+and estimated prices. Visitors can search and filter
+services by category.
 
-## Git and GitHub Workflow
+### 4. Contact Page (contact.html)
+Contains a contact form where visitors can enter their
+name, email, select a repair service and write a message.
+
+## Website Features
+
+### HTML Features
+- Four interconnected HTML5 pages.
+- Semantic HTML structure.
+- Navigation bar linking all four pages.
+- Contact form with labels and required fields.
+- Ordered and unordered lists.
+- HTML table with header row.
+- External website link and internal section links.
+- Meaningful image alt attributes.
+
+### CSS Features
+- External stylesheet used across all pages.
+- CSS variables for the website colour palette.
+- Element, class, ID and grouping selectors.
+- Descendant and attribute selectors.
+- Pseudo-classes and pseudo-elements.
+- Link styling using LVHA order.
+- Flexbox navigation layout.
+- CSS Grid service gallery.
+- Sticky website header.
+- Google Fonts integration.
+- Responsive mobile-first design.
+- Media queries for tablet and desktop screens.
+- Mobile layout tested at 360px width.
+
+### JavaScript Features
+- Dynamic current year in the footer.
+- Back to Top button using the Browser Object Model.
+- Dark mode with localStorage persistence.
+- Responsive hamburger navigation menu.
+- JSON data loaded using fetch().
+- async/await and try/catch for error handling.
+- Dynamic service cards generated using DOM manipulation.
+- createElement(), textContent and append().
+- Live service search.
+- Category filtering using array methods.
+- Clear Filters functionality.
+- Contact form validation.
+- Required-field and email validation.
+- Error and success messages displayed without alert().
+- Automatic service selection from URL parameters.
+- Safe handling of displayed text using textContent.
+
+### JSON Data
+The website stores six repair services in data/items.json:
+
+1. Laptop Repair
+2. Mobile Repair
+3. Screen Replacement
+4. Battery Replacement
+5. Software Support
+6. Data Recovery
+
+Each service contains its ID, name, category, description,
+price, image path and alternative image text.
+
+## Git and GitHub
 
 - Public GitHub repository.
-- Minimum 20 meaningful commits.
+- More than 20 meaningful project commits.
+- Development using Git and Visual Studio Code.
 - Feature developed on a separate branch.
-- Pull Request created and merged into main.
-- Project maintained using Git and VS Code.
+- Pull Request created and merged into the main branch.
+- Website deployed using GitHub Pages.
 
 ## Testing
 
@@ -79,59 +132,55 @@ The website was tested using:
 
 - Google Chrome.
 - Mozilla Firefox.
-- Chrome DevTools responsive device mode.
+- Chrome Developer Tools.
+- Responsive device mode.
 - Mobile viewport at 360px width.
+- W3C HTML Validator.
 
-The four HTML pages were checked using the W3C HTML Validator.
-All four pages passed validation.
+All four HTML pages passed W3C HTML validation.
 
-The browser Console was checked on all four pages.
+The browser Console was checked on all four pages for JavaScript errors.
 
 ## Screenshots
 
 ### Desktop Website
 
-![ByteCare Desktop](images/desktop-home.png)
+![ByteCare Desktop Homepage](images/desktop-home.png)
 
 ### Mobile Website
 
-![ByteCare Mobile](images/mobile-home.png)
+![ByteCare Mobile Homepage](images/mobile-home.png)
 
 ### HTML Validation Results
 
 **Home Page**
 
-![Home Validation](images/index-validation.png)
+![Home Page Validation](images/index-validation.png)
 
 **About Page**
 
-![About Validation](images/about-validation.png)
+![About Page Validation](images/about-validation.png)
 
 **Services Page**
 
-![Services Validation](images/gallery-validation.png)
+![Services Page Validation](images/gallery-validation.png)
 
 **Contact Page**
 
-![Contact Validation](images/contact-validation.png)
+![Contact Page Validation](images/contact-validation.png)
 
 ## Credits
 
-- Website code developed with assistance from OpenAI ChatGPT.
-- Website text and project content prepared for CS-181 Assignment 3.
-- Service photographs sourced from Pexels. Individual original photo-page links must be listed below.
+- Website development and code assistance: OpenAI ChatGPT.
+- Website photographs: Pexels (https://www.pexels.com/).
+- Website content and descriptions: Prepared for CS-181 Assignment 3.
+- Development and version control: Visual Studio Code, Git and GitHub.
 
-### Image Sources
+## Additional Information
 
-- Laptop repair: [ADD ORIGINAL PEXELS PHOTO LINK]
-- Mobile repair: [ADD ORIGINAL PEXELS PHOTO LINK]
-- Screen replacement: [ADD ORIGINAL PEXELS PHOTO LINK]
-- Battery replacement: [ADD ORIGINAL PEXELS PHOTO LINK]
-- Software support: [ADD ORIGINAL PEXELS PHOTO LINK]
-- Data recovery: [ADD ORIGINAL PEXELS PHOTO LINK]
+All displayed service prices are illustrative sample prices in PKR.
 
-### Additional Notes
+The contact form performs front-end validation. It is a demonstration
+feature and does not send messages to an actual business server.
 
-All service prices are illustrative sample prices in PKR.
-The contact form is a front-end demonstration and does not
-send messages to a backend server.
+The project is hosted using GitHub Pages.
